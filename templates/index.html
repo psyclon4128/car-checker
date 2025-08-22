@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>차량번호 조회 시스템</title>
+</head>
+<body>
+  <h2>🔍 차량번호 조회</h2>
+  <form method="POST">
+    <input type="text" name="car_number" placeholder="예: 1234" maxlength="4" required>
+    <button type="submit">검색</button>
+  </form>
+
+  {% if result %}
+    <div>
+      {% if result is string %}
+        <p>{{ result }}</p>
+      {% else %}
+        <ul>
+        {% for row in result %}
+          <li>{{ row['이름'] }} / {{ row['소속'] }} / {{ row['전화번호'] }} / {{ row['차량번호'] }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <hr>
+
+  <h2>➕ 차량 정보 등록</h2>
+  <form method="POST" action="/register">
+    <input type="text" name="name" placeholder="이름" required>
+    <input type="text" name="dept" placeholder="소속" required>
+    <input type="text" name="phone" placeholder="전화번호" required>
+    <input type="text" name="full_car_number" placeholder="차량번호 (예: 12가3456)" required>
+    <button type="submit">등록</button>
+  </form>
+
+  <hr>
+
+  <h2>📁 엑셀 업로드</h2>
+  <form method="POST" action="/upload" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".xlsx" required>
+    <button type="submit">업로드</button>
+  </form>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+</body>
+</html>
+
